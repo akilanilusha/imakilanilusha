@@ -25,17 +25,9 @@ function useTheme() {
     window.addEventListener("themechange", sync);
     window.addEventListener("storage", onStorage);
 
-    // Follow the OS setting until the user picks a theme
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const onSystem = (e) => {
-      if (!localStorage.getItem(STORAGE_KEY)) setTheme(e.matches ? "dark" : "light");
-    };
-    mq.addEventListener("change", onSystem);
-
     return () => {
       window.removeEventListener("themechange", sync);
       window.removeEventListener("storage", onStorage);
-      mq.removeEventListener("change", onSystem);
     };
   }, []);
 
