@@ -3,6 +3,7 @@ import { PiSquaresFourBold } from "react-icons/pi";
 import { FaWhatsapp, FaInstagram, FaLinkedinIn } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
 import { X } from "lucide-react";
+import ThemeToggle from "./ThemeToggle";
 
 export default function MobileMenu() {
   const [open, setOpen] = useState(false);
@@ -36,7 +37,7 @@ export default function MobileMenu() {
         <div
           onClick={(e) => e.stopPropagation()}
           className={`relative
-          bg-white/90 backdrop-blur-xl
+          bg-white/90 backdrop-blur-xl dark:bg-surface/95
           rounded-2xl px-10 py-8
           shadow-[0_10px_40px_rgba(0,0,0,0.35)]
           flex flex-col gap-5 text-center
@@ -51,6 +52,9 @@ export default function MobileMenu() {
           >
             <X size={22} />
           </button>
+
+          {/* Theme toggle */}
+          <ThemeToggle className="absolute top-4 left-4" />
 
           {/* Menu Items */}
           {menuItems.map((item) => (
@@ -81,6 +85,7 @@ export default function MobileMenu() {
           w-[92%] h-15
           bg-white/25 backdrop-blur-xl
           border border-white/30
+          dark:bg-surface/60 dark:border-white/10
           rounded-[32px]
           shadow-[0_10px_40px_rgba(0,0,0,0.35)]
           flex items-center justify-between px-8"
@@ -120,6 +125,7 @@ export default function MobileMenu() {
             className="w-16 h-16 rounded-full
             bg-white/80 backdrop-blur-xl
             border border-white/40
+            dark:bg-surface/90 dark:border-white/10
             flex items-center justify-center
             shadow-[0_8px_30px_rgba(0,0,0,0.35)]
             active:scale-95 transition"

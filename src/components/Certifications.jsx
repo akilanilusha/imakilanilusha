@@ -154,7 +154,7 @@ function Certifications() {
                 min-w-[260px]
                 sm:min-w-[300px]
                 md:min-w-[320px]
-                bg-white rounded-3xl shadow-md
+                bg-white dark:bg-surface rounded-3xl shadow-md
                 border border-gray-100 overflow-hidden
                 hover:shadow-xl transition-all duration-500
               "

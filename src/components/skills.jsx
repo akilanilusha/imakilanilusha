@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import reactIcon from "../assets/skills/react.svg";
 import nextJsIcon from "../assets/skills/nextjs.svg";
 import jsIcon from "../assets/skills/js.svg";
@@ -86,26 +86,229 @@ const categories = [
   "Languages",
 ];
 
+const AUTO_SPEED = 0.12; // rad/s
+const RING_SPEED = [1.5, 1, 0.65]; // inner rings orbit faster
+
+// Spread the skills over 1-3 concentric orbits
+function buildOrbits(list) {
+  const n = list.length;
+  const radii = n <= 6 ? [0.62] : n <= 14 ? [0.45, 0.84] : [0.36, 0.64, 0.9];
+  const total = radii.reduce((a, b) => a + b, 0);
+  const counts = radii.map((r) => Math.max(1, Math.round((n * r) / total)));
+  counts[counts.length - 1] = Math.max(
+    1,
+    n - counts.slice(0, -1).reduce((a, b) => a + b, 0),
+  );
+
+  const items = [];
+  let idx = 0;
+  radii.forEach((radius, ring) => {
+    for (let k = 0; k < counts[ring] && idx < n; k++, idx++) {
+      items.push({
+        skill: list[idx],
+        ring,
+        radius,
+        angle: (2 * Math.PI * k) / counts[ring] + ring * 0.6,
+      });
+    }
+  });
+  return { items, radii };
+}
+
+function SkillsGalaxy({ list }) {
+  const { items, radii } = useMemo(() => buildOrbits(list), [list]);
+  const [hovered, setHovered] = useState(null);
+
+  const areaRef = useRef(null);
+  const nodeRefs = useRef([]);
+  const sim = useRef({
+    drag: 0,
+    auto: 0,
+    vel: 0,
+    speed: 1,
+    dragging: false,
+    hover: false,
+    lastAngle: 0,
+    lastTime: 0,
+  });
+
+  // Animation loop: positions are written straight to the DOM (no re-render per frame)
+  useEffect(() => {
+    const s = sim.current;
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    let raf;
+    let last = performance.now();
+
+    const tick = (now) => {
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+
+      if (!s.dragging) {
+        s.drag += s.vel * dt;
+        s.vel *= Math.exp(-dt * 2.2); // inertia
+      }
+      const target = s.hover || s.dragging || reduceMotion ? 0 : 1;
+      s.speed += (target - s.speed) * Math.min(1, dt * 4);
+      s.auto += AUTO_SPEED * s.speed * dt;
+
+      items.forEach((it, i) => {
+        const el = nodeRefs.current[i];
+        if (!el) return;
+        const a = it.angle + s.drag + s.auto * RING_SPEED[it.ring];
+        el.style.left = `${50 + Math.cos(a) * it.radius * 50}%`;
+        el.style.top = `${50 + Math.sin(a) * it.radius * 50}%`;
+      });
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [items, radii]);
+
+  const pointerAngle = (e) => {
+    const rect = areaRef.current.getBoundingClientRect();
+    return Math.atan2(
+      e.clientY - (rect.top + rect.height / 2),
+      e.clientX - (rect.left + rect.width / 2),
+    );
+  };
+
+  const onPointerDown = (e) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    const s = sim.current;
+    areaRef.current.setPointerCapture(e.pointerId);
+    s.dragging = true;
+    s.vel = 0;
+    s.lastAngle = pointerAngle(e);
+    s.lastTime = performance.now();
+  };
+
+  const onPointerMove = (e) => {
+    const s = sim.current;
+    if (!s.dragging) return;
+    const now = performance.now();
+    const a = pointerAngle(e);
+    let d = a - s.lastAngle;
+    if (d > Math.PI) d -= 2 * Math.PI;
+    if (d < -Math.PI) d += 2 * Math.PI;
+    s.drag += d;
+    const dt = Math.max((now - s.lastTime) / 1000, 0.001);
+    s.vel = s.vel * 0.6 + (d / dt) * 0.4;
+    s.lastAngle = a;
+    s.lastTime = now;
+  };
+
+  const endDrag = () => {
+    const s = sim.current;
+    if (!s.dragging) return;
+    s.dragging = false;
+    // a pause before release means no fling
+    if (performance.now() - s.lastTime > 80) s.vel = 0;
+    s.vel = Math.max(-8, Math.min(8, s.vel));
+  };
+
+  const enter = (skill) => {
+    sim.current.hover = true;
+    setHovered(skill);
+  };
+  const leave = () => {
+    sim.current.hover = false;
+    setHovered(null);
+  };
+
+  return (
+    <div className="relative max-w-6xl mx-auto">
+      {/* Rotatable galaxy */}
+      <div
+        ref={areaRef}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        className="relative mx-auto aspect-square w-full max-w-[760px] cursor-grab active:cursor-grabbing select-none touch-none"
+      >
+        {/* Orbit rings */}
+        {radii.map((r) => (
+          <div
+            key={r}
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-gray-300 pointer-events-none"
+            style={{ width: `${r * 100}%`, height: `${r * 100}%` }}
+          />
+        ))}
+
+        {/* Core */}
+        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[22%] aspect-square rounded-full flex items-center justify-center text-center pointer-events-none bg-[radial-gradient(circle,#fdba74_0%,#f97316_45%,#c2410c_100%)] shadow-[0_0_50px_10px_rgba(249,115,22,0.35)]">
+          <div className="px-1 leading-tight text-white">
+            <p className="text-[10px] sm:text-sm font-semibold">
+              {hovered ? hovered.name : "Tech Stack"}
+            </p>
+            <p className="text-[8px] sm:text-[11px] opacity-80">
+              {hovered ? hovered.category : `${list.length} skills`}
+            </p>
+          </div>
+        </div>
+
+        {/* Skills */}
+        {items.map((it, i) => (
+          <div
+            key={it.skill.name}
+            ref={(el) => (nodeRefs.current[i] = el)}
+            className="absolute -translate-x-1/2 -translate-y-1/2"
+            style={{
+              left: `${50 + Math.cos(it.angle) * it.radius * 50}%`,
+              top: `${50 + Math.sin(it.angle) * it.radius * 50}%`,
+            }}
+          >
+            <div
+              onPointerEnter={(e) => e.pointerType === "mouse" && enter(it.skill)}
+              onPointerLeave={leave}
+              title={it.skill.name}
+              className="flex items-center justify-center w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-white p-2 sm:p-2.5
+                border border-gray-200 shadow-[0_6px_18px_rgba(0,0,0,0.18)] transition-transform duration-200 hover:scale-125"
+            >
+              <img
+                src={it.skill.icon}
+                alt={it.skill.name}
+                draggable={false}
+                className="w-full h-full object-contain pointer-events-none"
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <p className="relative mt-4 text-center text-xs text-gray-500">
+        Drag in a circle to spin the galaxy · hover a skill to pause
+      </p>
+    </div>
+  );
+}
+
 export default function Skills() {
   const [active, setActive] = useState("All Skills");
 
-  const filteredSkills =
-    active === "All Skills"
-      ? skills
-      : skills.filter((skill) => skill.category === active);
+  const filteredSkills = useMemo(
+    () =>
+      active === "All Skills"
+        ? skills
+        : skills.filter((skill) => skill.category === active),
+    [active],
+  );
 
   return (
     <section id="skills" className="mt-32 px-6">
       {/* Header */}
       <div className="max-w-3xl mb-12">
-        <h2 className="text-4xl font-semibold text-black">Tech Stack</h2>
+        <h2 className="text-4xl font-semibold text-black dark:text-white">Tech Stack</h2>
         <p className="mt-4 text-gray-600">
-         A curated set of technologies and tools powering my development workflow.
+          A curated set of technologies and tools powering my development
+          workflow.
         </p>
       </div>
 
       {/* Tabs */}
-      <div className="flex flex-wrap  gap-3 mb-14">
+      <div className="flex flex-wrap gap-3 mb-10">
         {categories.map((cat) => (
           <button
             key={cat}
@@ -122,32 +325,7 @@ export default function Skills() {
         ))}
       </div>
 
-      {/* Skills Grid */}
-      <div
-        className="max-w-7xl mx-auto grid gap-6
-        grid-cols-2 md:grid-cols-4 lg:grid-cols-8"
-      >
-        {filteredSkills.map((skill) => (
-          <div
-            key={skill.name}
-            className="rounded-2xl p-3 text-center
-            bg-white/40 backdrop-blur-xl
-            border border-white/40
-            shadow-[0_8px_30px_rgba(0,0,0,0.15)]
-            hover:shadow-[0_12px_40px_rgba(0,0,0,0.25)]
-            transition"
-          >
-            <img
-              src={skill.icon}
-              alt={skill.name}
-              className="w-12 h-12 mx-auto mb-2"
-            />
-            <p className="text-sm font-medium text-gray-800">
-              {skill.name}
-            </p>
-          </div>
-        ))}
-      </div>
+      <SkillsGalaxy list={filteredSkills} />
     </section>
   );
 }

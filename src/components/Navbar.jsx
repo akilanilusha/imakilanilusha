@@ -1,4 +1,5 @@
 import logo from "../assets/images/logo.png";
+import ThemeToggle from "./ThemeToggle";
 
 const menuItems = [
   { name: "Home", href: "#home" },
@@ -16,6 +17,7 @@ function Navbar() {
       <div
         className="flex items-center gap-10 px-8 py-2 rounded-full
         bg-white/20 backdrop-blur-md border border-white/30
+        dark:bg-white/5 dark:border-white/10
         shadow-xl shadow-black/10"
       >
         {/* Logo */}
@@ -48,6 +50,9 @@ function Navbar() {
             >
               Blog
             </a>
+          </li>
+          <li>
+            <ThemeToggle className="w-8 h-8" />
           </li>
         </ul>
       </div>

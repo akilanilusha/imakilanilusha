@@ -110,7 +110,7 @@ function ShareButtons({ title }) {
       >
         <Link2 size={15} />
         {copied && (
-          <span className="absolute -top-8 left-1/2 -translate-x-1/2 text-xs bg-gray-800 text-white px-2 py-1 rounded whitespace-nowrap">
+          <span className="absolute -top-8 left-1/2 -translate-x-1/2 text-xs bg-gray-800 dark:bg-gray-200 text-white px-2 py-1 rounded whitespace-nowrap">
             Copied!
           </span>
         )}
@@ -219,7 +219,7 @@ function BlogPostPage() {
             </article>
 
             {/* Author bio */}
-            <div className="mt-14 bg-white rounded-2xl shadow-md p-6 flex flex-col sm:flex-row gap-5 items-start">
+            <div className="mt-14 bg-white dark:bg-surface rounded-2xl shadow-md p-6 flex flex-col sm:flex-row gap-5 items-start">
               <img
                 src={avatar}
                 alt="Akila Nilusha"
@@ -269,7 +269,7 @@ function BlogPostPage() {
                 {olderPost ? (
                   <Link
                     to={`/blog/${olderPost.id}`}
-                    className="bg-white rounded-2xl shadow-md p-4 hover:-translate-y-1 transition-transform"
+                    className="bg-white dark:bg-surface rounded-2xl shadow-md p-4 hover:-translate-y-1 transition-transform"
                   >
                     <p className="text-xs text-gray-400">← Previous Post</p>
                     <p className="mt-1 font-medium text-gray-800 line-clamp-2">
@@ -282,7 +282,7 @@ function BlogPostPage() {
                 {newerPost ? (
                   <Link
                     to={`/blog/${newerPost.id}`}
-                    className="bg-white rounded-2xl shadow-md p-4 text-right hover:-translate-y-1 transition-transform"
+                    className="bg-white dark:bg-surface rounded-2xl shadow-md p-4 text-right hover:-translate-y-1 transition-transform"
                   >
                     <p className="text-xs text-gray-400">Next Post →</p>
                     <p className="mt-1 font-medium text-gray-800 line-clamp-2">
@@ -310,7 +310,7 @@ function BlogPostPage() {
           {/* Sidebar */}
           <aside className="flex flex-col gap-6">
             {headings.length > 0 && (
-              <div className="bg-white rounded-2xl shadow-md p-6">
+              <div className="bg-white dark:bg-surface rounded-2xl shadow-md p-6">
                 <div className="flex items-center gap-2 mb-3">
                   <ListIcon size={20} className="text-orange-500" />
                   <h3 className="font-semibold text-gray-800">Table of Contents</h3>

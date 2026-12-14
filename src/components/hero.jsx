@@ -37,13 +37,14 @@ function Hero() {
           w-[90%] max-w-3xl
           rounded-3xl bg-white/70 backdrop-blur-xl
           border border-white/40 shadow-xl
+          dark:bg-surface/70 dark:border-white/10
           px-10 py-10 text-center"
         >
           <p className="text-md font-medium text-gray-700 mb-2">
             👋 Hey There! I’m
           </p>
 
-          <h1 className="text-3xl md:text-4xl font-bold text-black">
+          <h1 className="text-3xl md:text-4xl font-bold text-black dark:text-white">
             Akila Nilusha
             <span className="block h-[3px] w-24 bg-orange-500 mx-auto mt-2"></span>
           </h1>

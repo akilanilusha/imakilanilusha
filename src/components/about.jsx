@@ -6,7 +6,7 @@ function about() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-2 md:gap-16 mx-auto px-6">
         {/* Left heading */}
         <div className="pb-5">
-          <h2 className="text-4xl font-semibold text-black">Hi, I’m Akila</h2>
+          <h2 className="text-4xl font-semibold text-black dark:text-white">Hi, I’m Akila</h2>
         </div>
 
         {/* Right description */}

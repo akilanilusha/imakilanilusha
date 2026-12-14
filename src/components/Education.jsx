@@ -39,7 +39,7 @@ function Education() {
 
           {/* LEFT TITLE */}
           <div>
-            <h2 className="text-3xl font-semibold text-black sticky top-28">
+            <h2 className="text-3xl font-semibold text-black dark:text-white sticky top-28">
               Education
             </h2>
 
@@ -54,7 +54,7 @@ function Education() {
             <div className="relative">
 
               {/* TIMELINE LINE */}
-              <div className="absolute left-[7px] sm:left-[9px] top-3 bottom-8 w-[2px] bg-gradient-to-b from-[#FF6307] to-orange-100" />
+              <div className="absolute left-[7px] sm:left-[9px] top-3 bottom-8 w-[2px] bg-gradient-to-b from-[#FF6307] to-orange-100 dark:to-transparent" />
 
               <div className="space-y-10">
 
@@ -66,7 +66,7 @@ function Education() {
                   >
 
                     {/* TIMELINE DOT */}
-                    <div className="absolute left-0 top-1 flex items-center justify-center w-4 h-4 rounded-full bg-white border-[3px] border-[#FF6307] shadow-[0_0_0_5px_rgba(255,99,7,0.10)] z-10">
+                    <div className="absolute left-0 top-1 flex items-center justify-center w-4 h-4 rounded-full bg-white dark:bg-page-dark border-[3px] border-[#FF6307] shadow-[0_0_0_5px_rgba(255,99,7,0.10)] z-10">
                       <div className="w-1 h-1 rounded-full bg-[#FF6307]" />
                     </div>
 
@@ -82,7 +82,7 @@ function Education() {
                     </div>
 
                     {/* UNIVERSITY CARD */}
-                    <div className="group rounded-3xl border border-orange-200/80 bg-white/40 p-4 sm:p-5 shadow-sm backdrop-blur-xl transition-all duration-300 hover:border-orange-400/80 hover:shadow-[0_10px_35px_rgba(255,99,7,0.08)]">
+                    <div className="group rounded-3xl border border-orange-200/80 bg-white/40 dark:bg-white/5 p-4 sm:p-5 shadow-sm backdrop-blur-xl transition-all duration-300 hover:border-orange-400/80 hover:shadow-[0_10px_35px_rgba(255,99,7,0.08)]">
 
                       {/* UNIVERSITY HEADER */}
                       <div className="flex flex-wrap items-center gap-4">

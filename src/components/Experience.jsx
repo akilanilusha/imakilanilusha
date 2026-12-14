@@ -113,7 +113,7 @@ return (
 
         {/* LEFT TITLE */}
         <div>
-          <h2 className="text-3xl font-semibold text-black md:sticky md:top-28">
+          <h2 className="text-3xl font-semibold text-black dark:text-white md:sticky md:top-28">
             My Experience
           </h2>
 
@@ -129,7 +129,7 @@ return (
           <div className="relative">
 
             {/* TIMELINE LINE */}
-            <div className="absolute left-[5px] sm:left-[7px] top-3 bottom-8 w-[2px] bg-gradient-to-b from-[#FF6307] via-orange-300 to-orange-100" />
+            <div className="absolute left-[5px] sm:left-[7px] top-3 bottom-8 w-[2px] bg-gradient-to-b from-[#FF6307] via-orange-300 to-orange-100 dark:to-transparent" />
 
             <div className="space-y-10 sm:space-y-12">
 
@@ -141,7 +141,7 @@ return (
                 >
 
                   {/* TIMELINE DOT */}
-                  <div className="absolute left-0 top-1 flex items-center justify-center w-3 h-3 sm:w-4 sm:h-4 rounded-full bg-white border-[3px] border-[#FF6307] shadow-[0_0_0_4px_rgba(255,99,7,0.10)] z-10" />
+                  <div className="absolute left-0 top-1 flex items-center justify-center w-3 h-3 sm:w-4 sm:h-4 rounded-full bg-white dark:bg-page-dark border-[3px] border-[#FF6307] shadow-[0_0_0_4px_rgba(255,99,7,0.10)] z-10" />
 
                   {/* DATE */}
                   <div className="mb-3 sm:mb-4 flex flex-wrap items-center gap-2">
@@ -157,7 +157,7 @@ return (
                   </div>
 
                   {/* COMPANY CARD */}
-                  <div className="group rounded-2xl sm:rounded-3xl border border-orange-200/80 bg-white/40 backdrop-blur-xl p-3.5 sm:p-5 shadow-sm transition-all duration-300 hover:border-orange-400 hover:shadow-[0_10px_35px_rgba(255,99,7,0.08)]">
+                  <div className="group rounded-2xl sm:rounded-3xl border border-orange-200/80 bg-white/40 dark:bg-white/5 backdrop-blur-xl p-3.5 sm:p-5 shadow-sm transition-all duration-300 hover:border-orange-400 hover:shadow-[0_10px_35px_rgba(255,99,7,0.08)]">
 
                     {/* MOBILE + DESKTOP HEADER */}
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-center">

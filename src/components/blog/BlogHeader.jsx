@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import logo from "../../assets/images/logo.png";
+import ThemeToggle from "../ThemeToggle";
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -15,7 +16,7 @@ function BlogHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="border-b border-gray-200 bg-white/90 backdrop-blur-md sticky top-0 z-50">
+    <header className="border-b border-gray-200 bg-white/90 dark:bg-page-dark/90 backdrop-blur-md sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
         <Link to="/" className="shrink-0">
           <img src={logo} alt="Logo" className="h-8 w-auto object-contain" />
@@ -38,6 +39,7 @@ function BlogHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
+          <ThemeToggle className="w-9 h-9" />
           <Link
             to="/"
             className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full
@@ -59,7 +61,7 @@ function BlogHeader() {
 
       {/* Mobile dropdown */}
       {open && (
-        <div className="md:hidden border-t border-gray-200 bg-white px-6 py-4 flex flex-col gap-4">
+        <div className="md:hidden border-t border-gray-200 bg-white dark:bg-page-dark px-6 py-4 flex flex-col gap-4">
           {navLinks.map((item) => (
             <a
               key={item.name}
