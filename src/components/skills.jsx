@@ -300,7 +300,7 @@ export default function Skills() {
     <section id="skills" className="mt-32 px-6">
       {/* Header */}
       <div className="max-w-3xl mb-12">
-        <h2 className="text-4xl font-semibold text-black">Tech Stack</h2>
+        <h2 className="text-4xl font-semibold text-black dark:text-white">Tech Stack</h2>
         <p className="mt-4 text-gray-600">
           A curated set of technologies and tools powering my development
           workflow.

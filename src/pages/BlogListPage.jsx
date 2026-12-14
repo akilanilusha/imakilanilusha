@@ -32,7 +32,7 @@ function BlogListPage() {
         className="relative border-b border-gray-200 bg-cover bg-center"
         style={{ backgroundImage: `url(${heroBg})` }}
       >
-        <div className="absolute inset-0 " />
+        <div className="absolute inset-0 dark:bg-page-dark/85" />
         <div className="relative max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
           <div>
             <p className="text-orange-500 font-medium mb-2">Thoughts & writing.</p>
@@ -81,7 +81,7 @@ function BlogListPage() {
                     to={`/blog/${featured.id}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="md:w-[45%] shrink-0 bg-white rounded-3xl shadow-xl overflow-hidden
+                    className="md:w-[45%] shrink-0 bg-white dark:bg-surface rounded-3xl shadow-xl overflow-hidden
                                flex flex-col transition-transform hover:-translate-y-1"
                   >
                     {featured.coverImage && (
@@ -121,7 +121,7 @@ function BlogListPage() {
                       to={`/blog/${post.id}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="bg-white rounded-2xl shadow-md overflow-hidden flex
+                      className="bg-white dark:bg-surface rounded-2xl shadow-md overflow-hidden flex
                                  transition-transform hover:-translate-y-1"
                     >
                       {post.coverImage && (
@@ -153,7 +153,7 @@ function BlogListPage() {
             )}
 
             {/* Quote block */}
-            <blockquote className="mt-10 bg-white rounded-2xl shadow-md p-8 border-l-4 border-orange-500">
+            <blockquote className="mt-10 bg-white dark:bg-surface rounded-2xl shadow-md p-8 border-l-4 border-orange-500">
               <p className="text-lg text-gray-700 italic">
                 "The best way to learn is to build, fail, learn, and repeat."
               </p>

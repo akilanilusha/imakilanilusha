@@ -410,7 +410,7 @@ function Projects() {
 
             <div
               key={project.id}
-              className="relative bg-white rounded-3xl shadow-xl
+              className="relative bg-white dark:bg-surface rounded-3xl shadow-xl
                          overflow-hidden transition-all duration-300
                          hover:-translate-y-2 hover:shadow-2xl"
             >
@@ -530,7 +530,7 @@ function Projects() {
         >
 
           <div
-            className="relative bg-white rounded-3xl max-w-4xl w-full
+            className="relative bg-white dark:bg-surface rounded-3xl max-w-4xl w-full
                        max-h-[90vh] overflow-y-auto shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
@@ -540,7 +540,7 @@ function Projects() {
             <button
               onClick={() => setSelectedProject(null)}
               className="absolute top-5 right-5 z-20
-                         bg-white rounded-full w-10 h-10
+                         bg-white dark:bg-gray-100 rounded-full w-10 h-10
                          shadow-lg text-xl text-gray-700
                          hover:bg-gray-100 transition"
               aria-label="Close project details"
@@ -769,9 +769,9 @@ function Projects() {
                       href={selectedProject.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-6 py-3 rounded-xl bg-gray-900
+                      className="px-6 py-3 rounded-xl bg-gray-900 dark:bg-white/10
                                  text-white text-sm font-medium
-                                 hover:bg-gray-700 transition"
+                                 hover:bg-gray-700 dark:hover:bg-white/20 transition"
                     >
                       GitHub →
                     </a>

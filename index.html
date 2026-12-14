@@ -46,6 +46,17 @@
   <meta name="twitter:title" content="Akila Nilusha | Full Stack Developer" />
   <meta name="twitter:description" content="Full Stack Developer portfolio of Akila Nilusha." />
 
+  <!-- Apply saved / system theme before first paint (prevents a light flash) -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 
 <body>

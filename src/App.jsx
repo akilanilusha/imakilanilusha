@@ -6,7 +6,7 @@ import BlogPostPage from "./pages/BlogPostPage";
 function App() {
   return (
     <BrowserRouter>
-      <div className="min-h-screen relative overflow-hidden bg-[#f4f4f4]">
+      <div className="min-h-screen relative overflow-hidden bg-page dark:bg-page-dark transition-colors duration-300">
         {/* SVG Noise Overlay */}
         <div className="absolute inset-0 pointer-events-none noise-svg" />
 

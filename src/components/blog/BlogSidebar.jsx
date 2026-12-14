@@ -24,7 +24,7 @@ function BlogSidebar({ posts, currentId, activeCategory }) {
   return (
     <div className="flex flex-col gap-6">
       {/* About the Blog */}
-      <div className="bg-white rounded-2xl shadow-md p-6">
+      <div className="bg-white dark:bg-surface rounded-2xl shadow-md p-6">
         <div className="flex items-center gap-2 mb-3">
           <UserRound size={20} className="text-orange-500" />
           <h3 className="font-semibold text-gray-800">About the Blog</h3>
@@ -43,7 +43,7 @@ function BlogSidebar({ posts, currentId, activeCategory }) {
       </div>
 
       {/* Categories */}
-      <div className="bg-white rounded-2xl shadow-md p-6">
+      <div className="bg-white dark:bg-surface rounded-2xl shadow-md p-6">
         <div className="flex items-center gap-2 mb-3">
           <FolderOpen size={20} className="text-orange-500" />
           <h3 className="font-semibold text-gray-800">Categories</h3>
@@ -83,7 +83,7 @@ function BlogSidebar({ posts, currentId, activeCategory }) {
       </div>
 
       {/* Stay Updated */}
-      <div className="bg-white rounded-2xl shadow-md p-6">
+      <div className="bg-white dark:bg-surface rounded-2xl shadow-md p-6">
         <div className="flex items-center gap-2 mb-3">
           <Mail size={20} className="text-orange-500" />
           <h3 className="font-semibold text-gray-800">Stay Updated</h3>
@@ -119,7 +119,7 @@ function BlogSidebar({ posts, currentId, activeCategory }) {
 
       {/* Recent posts */}
       {recentPosts.length > 0 && (
-        <div className="bg-white rounded-2xl shadow-md p-6">
+        <div className="bg-white dark:bg-surface rounded-2xl shadow-md p-6">
           <div className="flex items-center gap-2 mb-3">
             <Flame size={20} className="text-orange-500" />
             <h3 className="font-semibold text-gray-800">Popular Posts</h3>
